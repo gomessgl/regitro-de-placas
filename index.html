@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estacionamento</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="nav">
+        <div class="tab active" onclick="ir('entrada')" id="t1">ENTRADA</div>
+        <div class="tab" onclick="ir('lista')" id="t2">GERENCIAR</div>
+        <div class="tab" onclick="ir('relatorio')" id="t3">RELATÓRIO</div>
+    </div>
+
+    <div class="container">
+
+        <div class="page active" id="entrada">
+
+            <div class="card">
+
+                <h3>Registrar Placa</h3>
+
+                <input id="placaInput" placeholder="ABC1234">
+
+                <button class="btn" onclick="registrar()">Registrar</button>
+
+            </div>
+
+        </div>
+
+        <div class="page" id="lista">
+
+            <input id="buscar" placeholder="Buscar placa" oninput="desenhar()">
+
+            <div id="listaCarros"></div>
+
+            <button onclick="limparDia()" class="limpar">
+                Limpar Dia
+            </button>
+
+        </div>
+
+        <div class="page" id="relatorio">
+
+            <div class="stats">
+
+                <div>Total veículos: <b id="total"></b></div>
+                <div>Pagos: <b id="pagos"></b></div>
+                <div>Valor arrecadado: <b id="valor"></b></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <div id="mensagem" class="mensagem"></div>
+
+    <div id="modalPagamento" class="modal">
+        <div class="modal-box">
+            <h3>Valor pago</h3>
+
+            <div class="valores-rapidos">
+                <button onclick="setValor(5)">R$5</button>
+                <button onclick="setValor(10)">R$10</button>
+                <button onclick="setValor(20)">R$20</button>
+            </div>
+
+            <input type="number" id="valorInput" placeholder="Ou digite o valor">
+
+            <div class="modal-botoes">
+                <button onclick="confirmarPagamento()" class="btnPay">Confirmar</button>
+                <button onclick="fecharModal()" class="btnRemove">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
